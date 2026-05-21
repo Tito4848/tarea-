@@ -1,0 +1,23 @@
+name: CI DB App
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Ejecutar Docker Compose
+        run: docker compose up -d --build
+
+      - name: Esperar servicios
+        run: sleep 25
+
+      - name: Verificar contenedores
+        run: docker ps
+
+      - name: Ver logs
+        run: docker compose logs
